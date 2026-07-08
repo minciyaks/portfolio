@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #F5EFE2;
+  --surface: #FFFCF6;
+  --surface-2: #FBF5E8;
+  --border: #E4DAC5;
+  --text-primary: #221D16;
+  --text-secondary: #6B6255;
+  --accent: #2F6F6D;
+  --accent-strong: #255856;
+  --clay: #C46A32;
+  --clay-strong: #B45E2C;
+  --success: #4E8B5C;
+
+  --cover-bg: #14181F;
+  --cover-surface: #1C212B;
+  --cover-border: #2E3542;
+  --cover-text: #F3EFE6;
+  --cover-text-secondary: #AAB3C0;
+}
+
+.dark {
+  --bg: #14181F;
+  --surface: #1C212B;
+  --surface-2: #20252E;
+  --border: #2E3542;
+  --text-primary: #F3EFE6;
+  --text-secondary: #AAB3C0;
+  --accent: #5CA8A4;
+  --accent-strong: #79C2BE;
+  --clay: #D98A4E;
+  --clay-strong: #E39A61;
+  --success: #73B27A;
+
+  --cover-bg: #0F1319;
+  --cover-surface: #181D25;
+  --cover-border: #2A3038;
+  --cover-text: #F3EFE6;
+  --cover-text-secondary: #AAB3C0;
+}
+
+/* aliases so components written against a "--color-*" naming convention
+   resolve to the same tokens the rest of the site already uses */
+:root {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+}
+
+/* Journey section only: warm orange -> teal accent pair, scoped so it
+   doesn't override the site-wide teal --accent used everywhere else */
+#journey {
+  --accent: #C86B3C;
+  --accent-2: #2F6E69;
+  --accent-glow: rgba(200, 107, 60, 0.25);
+}
+.dark #journey {
+  --accent: #E89B5A;
+  --accent-2: #5CA8A3;
+  --accent-glow: rgba(232, 155, 90, 0.3);
+}
+
+.glass-card {
+  background: color-mix(in srgb, var(--color-bg-elevated) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.container-px {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+  .container-px {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* faint ruled-paper texture, used behind light sections */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    var(--border) 35px,
+    var(--border) 36px
+  );
+  background-attachment: local;
+  opacity: 1;
+}
+.dark .ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    var(--cover-border) 35px,
+    var(--cover-border) 36px
+  );
+}
+
+/* reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.status-dot {
+  animation: pulse-dot 2.2s infinite;
+}
+
+/* faint drifting graph-paper texture for the hero cover */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--cover-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cover-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.18;
+  animation: grid-drift 50s linear infinite;
+  mask-image: radial-gradient(circle at 28% 42%, transparent 0%, black 65%);
+  -webkit-mask-image: radial-gradient(circle at 28% 42%, transparent 0%, black 65%);
+}
+@keyframes grid-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 96px 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid-bg { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .status-dot { animation: none; }
+  html { scroll-behavior: auto; }
+}
