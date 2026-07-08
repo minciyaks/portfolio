@@ -2,7 +2,7 @@
 
 A personal portfolio website built with Next.js (App Router) and Tailwind CSS, showcasing projects, skills, professional journey, and certifications.
 
-🔗 **Live site:** [add your Vercel URL here once deployed]
+🔗 **Live site:** [minciyaks.vercel.app](https://minciyaks.vercel.app/)
 
 ## Tech stack
 
